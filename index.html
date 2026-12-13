@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d2b46">
+  <title>Student Portal | JDT Polytechnic</title>
+  <link rel="stylesheet" href="styles/login.css">
+</head>
+<body>
+  <main class="portal-shell">
+    <header class="portal-header">
+      <div class="college-logo" aria-label="College logo placeholder">JDT</div>
+      <div class="branding">
+        <h1>JDT POLYTECHNIC</h1>
+        <p>STUDENT PORTAL</p>
+      </div>
+      <span class="header-wave header-wave-back" aria-hidden="true"></span>
+      <span class="header-wave header-wave-front" aria-hidden="true"></span>
+    </header>
+
+    <div class="portal-content">
+      <aside class="welcome-panel">
+        <p class="eyebrow">Student access</p>
+        <h2>Welcome to your campus portal.</h2>
+        <p>Sign in to continue to your semester resources, or create your student profile to get started.</p>
+        <div class="welcome-mark" aria-hidden="true">JDT</div>
+      </aside>
+
+      <section class="auth-panel" aria-label="Student account">
+        <div class="auth-tabs" role="tablist" aria-label="Account options">
+          <button class="auth-tab is-active" id="login-tab" type="button" role="tab" aria-selected="true" aria-controls="login-panel">LOGIN</button>
+          <button class="auth-tab" id="signup-tab" type="button" role="tab" aria-selected="false" aria-controls="signup-panel">SIGN UP</button>
+        </div>
+
+        <section id="login-panel" role="tabpanel" aria-labelledby="login-tab">
+          <h2 class="form-title">Student Login</h2>
+          <p class="form-description">We’ll email you a secure sign-in link. After you verify your email, confirm your department, semester, and registration number.</p>
+          <form class="portal-form" id="login-form">
+            <div class="field-group">
+              <label for="login-email">Email<span aria-hidden="true">*</span></label>
+              <input id="login-email" name="email" type="email" autocomplete="email" required>
+            </div>
+
+            <div class="field-group">
+              <label for="login-department">Select Department<span aria-hidden="true">*</span></label>
+              <select id="login-department" name="department" required>
+                <option value="">Select Department*</option>
+                <option value="CSE">Computer Department</option>
+                <option value="CE">Civil Department</option>
+                <option value="EEE">Electrical Department</option>
+                <option value="ECE">Electronics Department</option>
+                <option value="ME">Mechanical Department</option>
+                <option value="ARCH">Architecture Department</option>
+              </select>
+            </div>
+
+            <fieldset class="semester-group">
+              <legend>Current Semester</legend>
+              <div class="semester-selector" role="group" aria-label="Select your current semester">
+                <button type="button" class="semester-button" data-semester="1" aria-pressed="false">S1</button>
+                <button type="button" class="semester-button" data-semester="2" aria-pressed="false">S2</button>
+                <button type="button" class="semester-button" data-semester="3" aria-pressed="false">S3</button>
+                <button type="button" class="semester-button" data-semester="4" aria-pressed="false">S4</button>
+                <button type="button" class="semester-button" data-semester="5" aria-pressed="false">S5</button>
+                <button type="button" class="semester-button is-active" data-semester="6" aria-pressed="true">S6</button>
+              </div>
+              <input name="semester" type="hidden" value="6">
+            </fieldset>
+
+            <div class="field-group">
+              <label for="login-registration">Registration Number<span aria-hidden="true">*</span></label>
+              <input id="login-registration" name="registrationNumber" type="text" placeholder="Reg. No. / Admission No." autocomplete="username" autocapitalize="characters" maxlength="40" required>
+            </div>
+
+            <button class="login-button" id="login-button" type="submit">SEND LOGIN LINK</button>
+            <p class="form-message" id="login-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="signup-panel" role="tabpanel" aria-labelledby="signup-tab" hidden>
+          <h2 class="form-title">Create Student Profile</h2>
+          <p class="form-description">Verify your email with a secure sign-in link, then create your student profile.</p>
+          <form class="portal-form signup-form" id="signup-form">
+            <div class="field-group">
+              <label for="signup-name">Full Name<span aria-hidden="true">*</span></label>
+              <input id="signup-name" name="fullName" type="text" autocomplete="name" maxlength="100" required>
+            </div>
+
+            <div class="field-group">
+              <label for="signup-department">Department<span aria-hidden="true">*</span></label>
+              <select id="signup-department" name="department" required>
+                <option value="">Select Department*</option>
+                <option value="CSE">Computer Department</option>
+                <option value="CE">Civil Department</option>
+                <option value="EEE">Electrical Department</option>
+                <option value="ECE">Electronics Department</option>
+                <option value="ME">Mechanical Department</option>
+                <option value="ARCH">Architecture Department</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="signup-sex">Sex<span aria-hidden="true">*</span></label>
+              <select id="signup-sex" name="sex" required>
+                <option value="">Select Sex*</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <fieldset class="semester-group signup-semester">
+              <legend>Semester<span aria-hidden="true">*</span></legend>
+              <div class="semester-selector" role="group" aria-label="Select your semester">
+                <button type="button" class="semester-button" data-semester="1" aria-pressed="false">S1</button>
+                <button type="button" class="semester-button" data-semester="2" aria-pressed="false">S2</button>
+                <button type="button" class="semester-button" data-semester="3" aria-pressed="false">S3</button>
+                <button type="button" class="semester-button" data-semester="4" aria-pressed="false">S4</button>
+                <button type="button" class="semester-button" data-semester="5" aria-pressed="false">S5</button>
+                <button type="button" class="semester-button is-active" data-semester="6" aria-pressed="true">S6</button>
+              </div>
+              <input name="semester" type="hidden" value="6">
+            </fieldset>
+
+            <div class="field-group">
+              <label for="signup-registration">Registration Number<span aria-hidden="true">*</span></label>
+              <input id="signup-registration" name="registrationNumber" type="text" autocomplete="off" autocapitalize="characters" maxlength="40" required>
+            </div>
+
+            <div class="field-group">
+              <label for="signup-email">Email<span aria-hidden="true">*</span></label>
+              <input id="signup-email" name="email" type="email" autocomplete="email" required>
+            </div>
+
+            <button class="login-button signup-submit" id="signup-button" type="submit">SEND SIGN-UP LINK</button>
+            <p class="form-message" id="signup-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section id="email-link-panel" role="tabpanel" aria-labelledby="email-link-title" hidden>
+          <h2 class="form-title" id="email-link-title">Complete secure sign-in</h2>
+          <p class="form-description">Enter the email address where you received the sign-in link.</p>
+          <form class="portal-form" id="email-link-form">
+            <div class="field-group">
+              <label for="email-link-address">Email<span aria-hidden="true">*</span></label>
+              <input id="email-link-address" name="email" type="email" autocomplete="email" required>
+            </div>
+            <button class="login-button" id="email-link-button" type="submit">CONTINUE</button>
+            <p class="form-message" id="email-link-message" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </section>
+    </div>
+
+    <footer class="portal-footer">
+      <p>© 2026. All rights reserved. Developed by [Najeem ]</p>
+    </footer>
+  </main>
+  <script type="module" src="js/login.js"></script>
+</body>
+</html>

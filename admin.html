@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Admin Dashboard | College Portal</title>
+  <link rel="stylesheet" href="styles/admin.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="admin.html">College Portal</a>
+    <div class="header-actions">
+      <span class="user-label" id="user-label"></span>
+      <button class="button button-quiet" id="theme-toggle" type="button" aria-label="Switch color theme">Use light theme</button>
+      <button class="button button-quiet" id="sign-out" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="page-layout narrow-layout">
+    <section class="page-heading">
+      <p class="eyebrow">Content management</p>
+      <h1>Upload a resource</h1>
+      <p class="muted">Add a PDF or image and choose the matching student group.</p>
+    </section>
+    <section class="panel">
+      <form id="upload-form" class="form-stack">
+        <label for="resource-title">Resource title</label>
+        <input id="resource-title" name="title" type="text" maxlength="160" required>
+
+        <label for="resource-category">Category</label>
+        <select id="resource-category" name="category" required>
+          <option value="Notes">Notes</option>
+          <option value="Assignments">Assignments</option>
+          <option value="Model Questions">Model Questions</option>
+          <option value="Answer Keys">Answer Keys</option>
+          <option value="Architecture Work">Architecture Work</option>
+        </select>
+
+        <label for="resource-department">Department code</label>
+        <input id="resource-department" name="department" type="text" placeholder="For example, CSE" maxlength="20" required>
+
+        <label for="resource-semester">Semester</label>
+        <select id="resource-semester" name="semester" required>
+          <option value="">Choose a semester</option>
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+          <option value="3">Semester 3</option>
+          <option value="4">Semester 4</option>
+          <option value="5">Semester 5</option>
+          <option value="6">Semester 6</option>
+          <option value="7">Semester 7</option>
+          <option value="8">Semester 8</option>
+        </select>
+
+        <label for="resource-file">File (PDF, JPG, or PNG; max 20 MB)</label>
+        <input id="resource-file" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required>
+        <button class="button button-primary" id="upload-button" type="submit">Upload resource</button>
+      </form>
+      <p class="message" id="admin-message" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

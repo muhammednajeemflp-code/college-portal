@@ -1,0 +1,30 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+
+    function userProfile() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function isAdmin() {
+      return signedIn() && userProfile().role == 'admin';
+    }
+
+    match /uploads/{semester}/{department}/{fileName} {
+      allow read: if signedIn() && (
+        isAdmin() ||
+        (userProfile().role == 'student'
+          && userProfile().semester == int(semester)
+          && userProfile().department == department)
+      );
+      allow create, update: if isAdmin()
+        && request.resource != null
+        && request.resource.size <= 20 * 1024 * 1024
+        && request.resource.contentType.matches('^(application/pdf|image/jpeg|image/png)$');
+      allow delete: if isAdmin();
+    }
+  }
+}

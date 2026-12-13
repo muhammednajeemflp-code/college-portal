@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Student Dashboard | College Portal</title>
+  <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="dashboard.html">College Portal</a>
+    <div class="header-actions">
+      <span class="user-label" id="user-label"></span>
+      <button class="button button-quiet" id="theme-toggle" type="button" aria-label="Switch color theme">Use light theme</button>
+      <button class="button button-quiet" id="sign-out" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="page-layout">
+    <section class="page-heading">
+      <p class="eyebrow">Student resources</p>
+      <h1>Your dashboard</h1>
+      <p id="student-context" class="muted"></p>
+    </section>
+    <section class="panel">
+      <div class="tab-list resource-tabs" id="category-tabs" role="tablist" aria-label="Resource categories"></div>
+      <p class="message" id="dashboard-message" role="status" aria-live="polite"></p>
+      <div id="resource-list" class="resource-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
